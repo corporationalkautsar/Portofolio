@@ -2,7 +2,7 @@
 import { route } from 'ziggy-js';
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
 import { Link, usePage } from '@inertiajs/vue3';
-import { ArrowUpRight, Menu, X } from 'lucide-vue-next';
+import { Menu, X } from 'lucide-vue-next';
 import BrandLogo from '../BrandLogo.vue';
 import LanguageGlobe from './LanguageGlobe.vue';
 import { useI18n } from '../../composables/useI18n';
@@ -14,6 +14,7 @@ const links = computed(() => [
     { label: t('nav.about'), id: 'about' },
     { label: t('nav.skills'), id: 'skills' },
     { label: t('nav.works'), id: 'works' },
+    { label: t('nav.contact'), id: 'contact' },
 ]);
 
 const page = usePage();
@@ -80,9 +81,6 @@ onBeforeUnmount(() => {
                         :class="active === link.id ? 'w-full' : 'w-0 group-hover:w-full'"
                     />
                 </a>
-                <a :href="hrefFor('contact')" class="btn btn-ghost !min-h-10 !px-5">
-                    {{ t('nav.letsTalk') }} <ArrowUpRight :size="14" />
-                </a>
                 <LanguageGlobe />
             </nav>
 
@@ -106,9 +104,6 @@ onBeforeUnmount(() => {
                 >
                     {{ link.label }}
                     <span class="text-xs text-accent">0{{ index + 1 }}</span>
-                </a>
-                <a :href="hrefFor('contact')" class="btn btn-primary mt-6 w-full justify-center" @click="open = false">
-                    {{ t('nav.letsTalk') }} <ArrowUpRight :size="15" />
                 </a>
             </nav>
         </Transition>
