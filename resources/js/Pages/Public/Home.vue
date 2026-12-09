@@ -333,33 +333,44 @@ onBeforeUnmount(() => heroContext?.revert());
     </section>
 
     <!-- WORKS -->
-    <section id="works" class="border-t border-line py-24 md:py-36">
-        <div class="shell">
-            <SectionHeading :eyebrow="t('home.worksEyebrow')" number="04" :title="t('home.worksTitle')" :description="t('home.worksDescription')" />
+    <section id="works" class="relative overflow-hidden border-t border-line py-24 md:py-36">
+        <div class="pointer-events-none absolute right-0 top-24 h-72 w-72 rounded-full bg-accent/[0.04] blur-[120px]" />
+        <div class="shell relative">
+            <div class="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+                <SectionHeading :eyebrow="t('home.worksEyebrow')" number="04" :title="t('home.worksTitle')" :description="t('home.worksDescription')" />
+                <div data-reveal class="flex items-center gap-3 lg:pb-2">
+                    <span class="font-display text-4xl font-semibold text-white">{{ String(visibleProjects.length).padStart(2, '0') }}</span>
+                    <span class="text-[10px] font-semibold uppercase tracking-[0.18em] text-muted">/ {{ String(projects.length).padStart(2, '0') }} {{ t('home.projects').toLowerCase() }}</span>
+                </div>
+            </div>
 
-            <div data-reveal class="mt-12 flex flex-wrap gap-2">
+            <div data-reveal class="mt-10 flex flex-wrap items-center gap-2 border-y border-line/70 py-5">
                 <button
-                    class="rounded-full border px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.14em] transition-all"
-                    :class="activeCategory === 'all' ? 'border-accent bg-accent text-ink' : 'border-line text-muted hover:border-accent hover:text-accent'"
+                    class="group inline-flex items-center gap-2 rounded-full border px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.14em] transition-all duration-300"
+                    :class="activeCategory === 'all' ? 'border-accent bg-accent text-ink shadow-[0_10px_30px_-15px_rgba(181,255,60,0.8)]' : 'border-line bg-panel/40 text-muted hover:border-accent/40 hover:text-white'"
                     @click="activeCategory = 'all'"
                 >
                     {{ t('home.allWork') }}
+                    <span class="rounded-full px-1.5 py-0.5 text-[9px]" :class="activeCategory === 'all' ? 'bg-ink/15 text-ink' : 'bg-white/5 text-muted group-hover:text-white/80'">{{ projects.length }}</span>
                 </button>
                 <button
                     v-for="category in categories"
                     :key="category.id"
-                    class="rounded-full border px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.14em] transition-all"
-                    :class="activeCategory === category.id ? 'border-accent bg-accent text-ink' : 'border-line text-muted hover:border-accent hover:text-accent'"
+                    class="group inline-flex items-center gap-2 rounded-full border px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.14em] transition-all duration-300"
+                    :class="activeCategory === category.id ? 'border-accent bg-accent text-ink shadow-[0_10px_30px_-15px_rgba(181,255,60,0.8)]' : 'border-line bg-panel/40 text-muted hover:border-accent/40 hover:text-white'"
                     @click="activeCategory = category.id"
                 >
                     {{ category.name }}
+                    <span class="rounded-full px-1.5 py-0.5 text-[9px]" :class="activeCategory === category.id ? 'bg-ink/15 text-ink' : 'bg-white/5 text-muted group-hover:text-white/80'">{{ category.projects_count ?? 0 }}</span>
                 </button>
             </div>
 
-            <div ref="worksGrid" class="mt-10 grid grid-cols-1 gap-5 md:grid-cols-12">
+            <div ref="worksGrid" class="mt-10 grid grid-cols-1 gap-6 md:grid-cols-12">
                 <ProjectCard v-for="(project, index) in visibleProjects" :key="project.id" :project="project" :index="index" />
             </div>
-            <p v-if="!visibleProjects.length" class="mt-12 text-sm text-muted">{{ t('home.noProjects') }}</p>
+            <div v-if="!visibleProjects.length" class="mt-12 rounded-2xl border border-dashed border-line bg-panel/30 p-10 text-center text-sm text-muted">
+                {{ t('home.noProjects') }}
+            </div>
         </div>
     </section>
 

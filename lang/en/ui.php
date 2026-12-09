@@ -86,6 +86,7 @@ return [
         'worksDescription' => 'A collection of projects I have built.',
         'allWork' => 'All projects',
         'featured' => 'Featured',
+        'viewProject' => 'View details',
         'noProjects' => 'No published projects in this category yet.',
         'servicesEyebrow' => 'Services',
         'servicesTitle' => 'HOW I CAN HELP.',
