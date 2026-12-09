@@ -10,14 +10,19 @@ class CategorySeeder extends Seeder
 {
     public function run(): void
     {
-        foreach ([
-            'Portfolio', 'Landing Page', 'Company Profile',
-            'Web App', 'E-Commerce', 'Dashboard',
-        ] as $name) {
+        $names = [
+            'Company Profile',
+            'Web App',
+            'E-Commerce',
+        ];
+
+        foreach ($names as $name) {
             Category::query()->updateOrCreate(
                 ['slug' => Str::slug($name)],
                 ['name' => $name],
             );
         }
+
+        Category::query()->whereDoesntHave('projects')->whereNotIn('name', $names)->delete();
     }
 }

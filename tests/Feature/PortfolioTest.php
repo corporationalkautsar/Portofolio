@@ -29,9 +29,10 @@ class PortfolioTest extends TestCase
             ->assertOk()
             ->assertInertia(fn (Assert $page) => $page
                 ->component('Public/Home')
-                ->has('projects', 10)
+                ->has('projects', 3)
                 ->where('projects.0.title', 'Odara')
                 ->where('projects.1.title', 'Libraria')
+                ->where('projects.2.title', 'Simple E-Commerce')
                 ->has('skills', 6)
                 ->has('site.profile')
                 ->where('site.profile.name', 'Muhammad Iqbal Fadholi')
