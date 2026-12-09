@@ -61,6 +61,9 @@ const shapeFor = (index) => shapes[index % shapes.length];
             />
             <div class="absolute inset-0 bg-gradient-to-t from-ink via-ink/10 to-transparent opacity-70 transition-opacity duration-500 group-hover:opacity-40" />
             <div class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-accent/80 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+            <div v-if="project.featured" class="absolute left-5 top-5 rounded-full border border-accent/30 bg-ink/70 px-3 py-1 text-[9px] font-semibold uppercase tracking-[0.14em] text-accent backdrop-blur">
+                {{ t('home.featured') }}
+            </div>
             <div class="absolute right-5 top-5 flex h-10 w-10 translate-y-2 items-center justify-center rounded-full border border-white/20 bg-ink/60 opacity-0 backdrop-blur transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100 group-hover:border-accent group-hover:text-accent">
                 <ArrowUpRight :size="18" />
             </div>

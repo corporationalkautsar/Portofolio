@@ -85,6 +85,7 @@ return [
         'worksTitle' => 'PROYEK YANG PERNAH DIBUAT.',
         'worksDescription' => 'Kumpulan proyek yang pernah saya buat.',
         'allWork' => 'Semua proyek',
+        'featured' => 'Unggulan',
         'noProjects' => 'Belum ada proyek yang diterbitkan di kategori ini.',
         'servicesEyebrow' => 'Layanan',
         'servicesTitle' => 'BAGAIMANA SAYA BISA MEMBANTU.',

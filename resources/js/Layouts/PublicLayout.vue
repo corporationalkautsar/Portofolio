@@ -6,6 +6,7 @@ import gsap from 'gsap';
 import SiteNavbar from '../Components/Public/SiteNavbar.vue';
 import SiteFooter from '../Components/Public/SiteFooter.vue';
 import ScrollProgress from '../Components/Public/ScrollProgress.vue';
+import BackToTop from '../Components/Public/BackToTop.vue';
 import { revealTimeline } from '../composables/useMotion';
 
 const root = ref(null);
@@ -39,12 +40,19 @@ onBeforeUnmount(() => {
 
 <template>
     <div ref="root" class="relative min-h-screen bg-ink text-white">
+        <a
+            href="#main-content"
+            class="sr-only z-[200] rounded-md bg-accent px-4 py-2 text-sm font-semibold text-ink focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
+        >
+            Skip to content
+        </a>
         <ScrollProgress />
         <SiteNavbar />
-        <main>
+        <main id="main-content">
             <slot />
         </main>
         <SiteFooter />
+        <BackToTop />
 
         <Transition name="toast">
             <div
