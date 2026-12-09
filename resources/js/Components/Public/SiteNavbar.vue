@@ -9,13 +9,12 @@ import { useI18n } from '../../composables/useI18n';
 
 const { t } = useI18n();
 
-const links = [
+const links = computed(() => [
     { label: t('nav.home'), id: 'home' },
     { label: t('nav.about'), id: 'about' },
-    { label: t('nav.works'), id: 'works' },
     { label: t('nav.skills'), id: 'skills' },
-    { label: t('nav.contact'), id: 'contact' },
-];
+    { label: t('nav.works'), id: 'works' },
+]);
 
 const page = usePage();
 const scrolled = ref(false);
@@ -42,7 +41,7 @@ onMounted(() => {
         });
     }, { rootMargin: '-45% 0px -50% 0px' });
 
-    links.forEach(({ id }) => {
+    links.value.forEach(({ id }) => {
         const section = document.getElementById(id);
         if (section) observer.observe(section);
     });
@@ -107,6 +106,9 @@ onBeforeUnmount(() => {
                 >
                     {{ link.label }}
                     <span class="text-xs text-accent">0{{ index + 1 }}</span>
+                </a>
+                <a :href="hrefFor('contact')" class="btn btn-primary mt-6 w-full justify-center" @click="open = false">
+                    {{ t('nav.letsTalk') }} <ArrowUpRight :size="15" />
                 </a>
             </nav>
         </Transition>
